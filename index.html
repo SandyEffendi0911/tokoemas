@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emas Ku Asset Ku - Investasi Emas Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <style>
+    /* HAPUS SEMUA pointer-events yang bermasalah, gunakan CSS normal saja */
+
+    /* initial hidden state */
+    .anim {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 600ms cubic-bezier(0.22, 0.9, 0.3, 1),
+        transform 600ms cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+
+    .anim.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* variants */
+    .anim[data-anim="fade-up"] {
+      transform: translateY(18px);
+    }
+
+    .anim[data-anim="fade-left"] {
+      transform: translateX(-18px);
+    }
+
+    .anim[data-anim="fade-right"] {
+      transform: translateX(18px);
+    }
+
+    .anim[data-anim="zoom-in"] {
+      transform: scale(0.98);
+      opacity: 0;
+    }
+
+    .anim[data-anim="slide-down"] {
+      transform: translateY(-12px);
+    }
+
+    .anim.in-view[data-anim="zoom-in"] {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .anim.in-view[data-anim="slide-down"] {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* staggered children */
+    .anim .anim-child {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .anim.in-view .anim-child {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal styling - SIMPLE FIX */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 1rem;
+    }
+
+    .modal-footer-text {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.5); /* Transparan 50% */
+      padding: 0 20px;
+    }
+
+    .modal-footer-text p {
+      margin: 0;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      background: white;
+      border-radius: 0.75rem;
+      width: 100%;
+      max-width: 28rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: all 300ms ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom Alert Modal */
+    .alert-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100001;
+      padding: 1rem;
+    }
+
+    .alert-overlay.active {
+      display: flex;
+    }
+
+    .alert-content {
+      background: white;
+      border-radius: 0.75rem;
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: all 300ms ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .alert-overlay.active .alert-content {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Payment modal transitions */
+    .payment-step {
+      display: none;
+      padding: 1.5rem;
+    }
+
+    .payment-step.active {
+      display: block;
+    }
+
+    /* Payment method cards - TAMBAHKAN STYLE UNTUK SAWERIA */
+    .payment-method-card {
+      transition: all 300ms ease;
+      border: 2px solid #e5e7eb;
+      cursor: pointer;
+      border-radius: 0.5rem;
+      padding: 1rem;
+    }
+
+    .payment-method-card:hover {
+      border-color: #f59e0b;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.1);
+    }
+
+    .payment-method-card.selected {
+      border-color: #f59e0b;
+      background-color: #fffbeb;
+    }
+
+    /* Khusus untuk tombol Saweria */
+    .payment-method-card[data-method="saweria"] {
+      border: 2px solid #8b5cf6;
+      background-color: #faf5ff;
+    }
+
+    .payment-method-card[data-method="saweria"]:hover {
+      border-color: #7c3aed;
+      background-color: #f3e8ff;
+      transform: scale(1.05);
+    }
+
+    .payment-method-card[data-method="saweria"].selected {
+      border-color: #7c3aed;
+      background-color: #ede9fe;
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+      flex-direction: column;
+      color: white;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #3498db;
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Custom styles */
+    .gradient-gold {
+      background: linear-gradient(
+        135deg,
+        #ffd700 0%,
+        #d4af37 50%,
+        #b8860b 100%
+      );
+    }
+
+    .gradient-gold-text {
+      background: linear-gradient(
+        135deg,
+        #ffd700 0%,
+        #d4af37 50%,
+        #b8860b 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .shadow-gold {
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .hover-gold:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+    }
+
+    .pulse-gold {
+      animation: pulse-gold 2s infinite;
+    }
+
+    @keyframes pulse-gold {
+      0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+      }
+    }
+
+    /* PERBAIKAN UTAMA: Pastikan semua input/button bisa diklik */
+    #purchaseModal input,
+    #purchaseModal textarea,
+    #purchaseModal select,
+    #purchaseModal button {
+      cursor: auto !important;
+      pointer-events: auto !important;
+    }
+
+    #purchaseModal button {
+      cursor: pointer !important;
+    }
+  </style>
+
+  <body class="bg-gray-50 text-gray-800">
+    <!-- HEADER / NAVBAR -->
+    <header
+      class="bg-white shadow-sm anim sticky top-0 z-50"
+      data-anim="slide-down"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <!-- Left: Brand -->
+          <div class="flex items-center gap-3">
+            <img
+              src="logo-emas.png"
+              alt="Logo Toko"
+              class="w-10 h-10 object-contain rounded"
+              onerror="this.style.display='none'"
+            />
+            <a
+              href="#"
+              class="flex items-center gap-2 text-xl font-extrabold text-gray-800"
+            >
+              <svg
+                class="w-7 h-7 text-yellow-500"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 1C5.03 1 1 4.03 1 8s4.03 7 9 7 9-3.03 9-7-4.03-7-9-7zm0 12c-3.87 0-7-2.69-7-5s3.13-5 7-5 7 2.69 7 5-3.13 5-7 5z"
+                />
+              </svg>
+              <span class="gradient-gold-text">Emas Ku | Asset Ku</span>
+            </a>
+          </div>
+
+          <!-- Right: Desktop actions -->
+          <div class="hidden md:flex items-center gap-6">
+            <a
+              href="#produk"
+              class="text-sm text-gray-700 hover:text-yellow-600 font-medium"
+              >Produk</a
+            >
+            <a
+              href="#keunggulan"
+              class="text-sm text-gray-700 hover:text-yellow-600 font-medium"
+              >Keunggulan</a
+            >
+            <a
+              href="#testimoni"
+              class="text-sm text-gray-700 hover:text-yellow-600 font-medium"
+              >Testimoni</a
+            >
+            <a
+              href="#pembayaran"
+              class="text-sm text-gray-700 hover:text-yellow-600 font-medium"
+              >Pembayaran</a
+            >
+            <a
+              href="#kontak"
+              class="text-sm text-gray-700 hover:text-yellow-600 font-medium"
+              >Kontak</a
+            >
+
+            <!-- Login / Register -->
+            <div class="flex items-center gap-2 ml-4">
+              <button
+                id="btn-login"
+                class="text-sm px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50 font-medium"
+              >
+                Login
+              </button>
+              <button
+                id="btn-register"
+                class="text-sm px-4 py-2 rounded-md text-white font-medium gradient-gold hover:opacity-90"
+              >
+                Register
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile: burger -->
+          <div class="md:hidden">
+            <button
+              id="navToggle"
+              class="p-2 rounded-md border border-gray-200"
+            >
+              <svg
+                id="iconOpen"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-700"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                id="iconClose"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-700 hidden"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu (hidden by default) -->
+        <div id="mobileMenu" class="md:hidden hidden pb-4">
+          <nav class="flex flex-col gap-2">
+            <a href="#produk" class="block px-2 py-2 rounded hover:bg-gray-50"
+              >Produk</a
+            >
+            <a
+              href="#keunggulan"
+              class="block px-2 py-2 rounded hover:bg-gray-50"
+              >Keunggulan</a
+            >
+            <a
+              href="#testimoni"
+              class="block px-2 py-2 rounded hover:bg-gray-50"
+              >Testimoni</a
+            >
+            <a
+              href="#pembayaran"
+              class="block px-2 py-2 rounded hover:bg-gray-50"
+              >Pembayaran</a
+            >
+            <a href="#kontak" class="block px-2 py-2 rounded hover:bg-gray-50"
+              >Kontak</a
+            >
+            <div class="flex gap-2 mt-2 px-2">
+              <button
+                class="flex-1 text-sm px-4 py-2 rounded-md border border-gray-300"
+              >
+                Login
+              </button>
+              <button
+                class="flex-1 text-sm px-4 py-2 rounded-md text-white gradient-gold"
+              >
+                Register
+              </button>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ticker Harga Emas -->
+    <div class="bg-yellow-600 text-white py-2 anim" data-anim="slide-down">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <span class="font-bold"
+              ><i class="fas fa-chart-line mr-2"></i>Harga Emas Hari Ini:</span
+            >
+            <div class="flex gap-6">
+              <span
+                >Antam: <strong id="hargaAntam">Rp 1.050.000/g</strong></span
+              >
+              <span>UBS: <strong id="hargaUBS">Rp 1.040.000/g</strong></span>
+              <span>24K: <strong id="harga24K">Rp 1.055.000/g</strong></span>
+            </div>
+          </div>
+          <div class="text-sm hidden md:block">
+            <i class="fas fa-sync-alt mr-1"></i>Update:
+            <span id="updateTime">15:30 WIB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section
+      class="relative w-full min-h-[500px] bg-gradient-to-r from-yellow-50 to-yellow-100 anim"
+      data-anim="zoom-in"
+    >
+      <div class="absolute inset-0 overflow-hidden">
+        <div
+          class="absolute -top-40 -right-40 w-80 h-80 bg-yellow-300 rounded-full opacity-20"
+        ></div>
+        <div
+          class="absolute -bottom-40 -left-40 w-80 h-80 bg-yellow-400 rounded-full opacity-20"
+        ></div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <!-- Left: Content -->
+          <div class="text-left">
+            <h1
+              class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight"
+            >
+              Investasi <span class="gradient-gold-text">Emas</span> Terpercaya
+              untuk Masa Depan
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8">
+              Emas fisik berkualitas dengan sertifikasi, harga transparan, dan
+              pengiriman cepat ke seluruh Indonesia. Mulai investasi Anda
+              sekarang!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a
+                href="#produk"
+                class="px-8 py-3 gradient-gold text-white font-bold rounded-lg hover:opacity-90 transition-all duration-300 text-center shadow-gold hover-gold"
+              >
+                <i class="fas fa-gem mr-2"></i>Lihat Koleksi Emas
+              </a>
+              <a
+                href="#pembayaran"
+                class="px-8 py-3 bg-white text-yellow-600 border-2 border-yellow-500 font-bold rounded-lg hover:bg-yellow-50 transition-all duration-300 text-center"
+              >
+                <i class="fas fa-credit-card mr-2"></i>Cara Pembayaran
+              </a>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div class="text-center">
+                <div class="text-2xl font-bold text-yellow-600">500+</div>
+                <div class="text-sm text-gray-600">Pelanggan</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-yellow-600">100%</div>
+                <div class="text-sm text-gray-600">Asli & Bersertifikat</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-yellow-600">3 Hari</div>
+                <div class="text-sm text-gray-600">Pengiriman</div>
+              </div>
+              <div class="text-center">
+                <div class="text-2xl font-bold text-yellow-600">24/7</div>
+                <div class="text-sm text-gray-600">Support</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Hero Image/Illustration -->
+          <div class="relative">
+            <div
+              class="bg-white rounded-2xl shadow-2xl p-6 transform rotate-3 hover:rotate-0 transition-transform duration-500"
+            >
+              <img
+                src="A_high-resolution_digital_photograph_showcases_two.png"
+                alt="Emas Berkualitas"
+                class="w-full h-64 object-cover rounded-xl"
+                onerror="this.src='https://images.unsplash.com/photo-1580637250481-b78db3e6f84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'"
+              />
+            </div>
+            <!-- Floating Badge -->
+            <div
+              class="absolute -top-4 -right-4 bg-yellow-500 text-white px-4 py-2 rounded-lg shadow-lg font-bold"
+            >
+              <i class="fas fa-award mr-2"></i>Terpercaya
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="keunggulan" class="py-16 bg-white anim" data-anim="fade-up">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Mengapa Memilih Kami?
+          </h2>
+          <div class="mx-auto w-24 h-1 gradient-gold rounded-full"></div>
+          <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+            Kami memberikan pengalaman berinvestasi emas yang aman, mudah, dan
+            menguntungkan
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-gold hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto"
+            >
+              <i class="fas fa-shield-alt text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-center">
+              100% Asli & Bersertifikat
+            </h3>
+            <p class="text-gray-600 text-center">
+              Setiap emas dilengkapi sertifikat keaslian dari lembaga resmi
+            </p>
+          </div>
+
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-gold hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto"
+            >
+              <i class="fas fa-truck text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-center">
+              Pengiriman Cepat & Aman
+            </h3>
+            <p class="text-gray-600 text-center">
+              Dikirim dengan sistem keamanan khusus dan asuransi
+            </p>
+          </div>
+
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-gold hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto"
+            >
+              <i class="fas fa-chart-line text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-center">Harga Terbaik</h3>
+            <p class="text-gray-600 text-center">
+              Harga kompetitif dengan update harian sesuai pasar
+            </p>
+          </div>
+
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-gold hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 gradient-gold rounded-full flex items-center justify-center mb-4 mx-auto"
+            >
+              <i class="fas fa-headset text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-center">
+              Konsultasi Gratis
+            </h3>
+            <p class="text-gray-600 text-center">
+              Tim ahli siap membantu memilih emas sesuai kebutuhan
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section
+      id="produk"
+      class="py-16 bg-gradient-to-b from-white to-yellow-50 anim"
+      data-anim="fade-up"
+    >
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Koleksi Emas Pilihan
+          </h2>
+          <div class="mx-auto w-24 h-1 gradient-gold rounded-full"></div>
+          <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+            Pilih dari berbagai jenis emas dengan gramasi berbeda sesuai
+            kebutuhan investasi Anda
+          </p>
+        </div>
+
+        <!-- Filters -->
+        <div
+          class="flex flex-col sm:flex-row items-end justify-center gap-6 mb-10"
+        >
+          <!-- Jenis Emas -->
+          <div class="w-full sm:w-60">
+            <label class="block text-sm font-semibold mb-1 text-gray-700">
+              Jenis Emas
+            </label>
+            <div class="relative">
+              <select
+                id="filter-type"
+                class="w-full appearance-none bg-white border border-gray-300 text-gray-700 px-4 py-3 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+              >
+                <option value="all">Semua Jenis</option>
+                <option value="Antam">Antam</option>
+                <option value="UBS">UBS</option>
+                <option value="Logam Mulia">Logam Mulia</option>
+                <option value="Perhiasan 24K">Perhiasan 24K</option>
+                <option value="Perhiasan 22K">Perhiasan 22K</option>
+                <option value="Perhiasan 18K">Perhiasan 18K</option>
+                <option value="Lotus Archi">Lotus Archi</option>
+                <option value="Emas Murni Lokal">Emas Murni Lokal</option>
+                <option value="King Halim">King Halim</option>
+                <option value="Emas Batangan">Emas Batangan</option>
+              </select>
+
+              <!-- Arrow Icon -->
+              <span
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+              >
+                ▼
+              </span>
+            </div>
+          </div>
+
+          <!-- Gramasi -->
+          <div class="w-full sm:w-60">
+            <label class="block text-sm font-semibold mb-1 text-gray-700">
+              Gramasi
+            </label>
+            <div class="relative">
+              <select
+                id="filter-gram"
+                class="w-full appearance-none bg-white border border-gray-300 text-gray-700 px-4 py-3 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+              >
+                <option value="all">Semua Gramasi</option>
+                <option value="0.1">0.1g</option>
+                <option value="0.25">0.25g</option>
+                <option value="0.5">0.5g</option>
+                <option value="1">1g</option>
+                <option value="2">2g</option>
+                <option value="3">3g</option>
+                <option value="5">5g</option>
+                <option value="10">10g</option>
+                <option value="25">25g</option>
+                <option value="50">50g</option>
+                <option value="100">100g</option>
+                <option value="250">250g</option>
+                <option value="500">500g</option>
+              </select>
+
+              <!-- Arrow Icon -->
+              <span
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"
+              >
+                ▼
+              </span>
+            </div>
+          </div>
+
+          <!-- Reset Filter (ICON) -->
+          <div class="flex items-end">
+            <button
+              id="resetFilter"
+              title="Reset Filter"
+              class="h-[52px] w-[52px] flex items-center justify-center border border-gray-300 rounded-xl text-gray-600 hover:bg-gray-100 hover:rotate-180 transition-all duration-300"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A9 9 0 106.582 9"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Info jumlah produk -->
+        <div id="productInfo" class="mb-6 text-center">
+          <p class="text-gray-600">
+            Menampilkan
+            <span id="showingCount" class="font-semibold">0</span> dari
+            <span id="totalCount" class="font-semibold">0</span> produk
+          </p>
+        </div>
+
+        <!-- Grid -->
+        <div
+          id="productsGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-10"
+        ></div>
+
+        <!-- Pagination -->
+        <div
+          id="pagination"
+          class="flex flex-wrap justify-center items-center gap-2 mt-8"
+        ></div>
+
+        <!-- CTA Button -->
+        <div class="text-center mt-12">
+          <a
+            href="#kontak"
+            class="inline-flex items-center px-8 py-3 gradient-gold text-white font-bold rounded-lg hover:opacity-90 transition-all duration-300 shadow-gold"
+          >
+            <i class="fas fa-phone-alt mr-2"></i> Konsultasi Gratis Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section id="testimoni" class="py-16 bg-white anim" data-anim="fade-up">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Apa Kata Pelanggan Kami
+          </h2>
+          <div class="mx-auto w-24 h-1 gradient-gold rounded-full"></div>
+          <p class="text-gray-600 mt-6 max-w-2xl mx-auto">
+            Ribuan pelanggan telah mempercayakan investasi emas mereka kepada
+            kami
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Testimoni 1 -->
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-lg hover-gold transition-all duration-300"
+          >
+            <div class="flex items-center mb-4">
+              <div
+                class="w-12 h-12 gradient-gold rounded-full flex items-center justify-center text-white font-bold mr-4"
+              >
+                AB
+              </div>
+              <div>
+                <h4 class="font-bold">Ahmad Budiman</h4>
+                <p class="text-sm text-gray-500">Investor sejak 2020</p>
+              </div>
+            </div>
+            <div class="flex text-yellow-400 mb-3">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p class="text-gray-600">
+              "Emas dari sini benar-benar asli dengan sertifikat. Proses
+              pembelian mudah dan pengiriman cepat. Sudah 3 kali beli emas di
+              sini untuk investasi jangka panjang."
+            </p>
+          </div>
+
+          <!-- Testimoni 2 -->
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-lg hover-gold transition-all duration-300"
+          >
+            <div class="flex items-center mb-4">
+              <div
+                class="w-12 h-12 gradient-gold rounded-full flex items-center justify-center text-white font-bold mr-4"
+              >
+                SR
+              </div>
+              <div>
+                <h4 class="font-bold">Sari Ratnasari</h4>
+                <p class="text-sm text-gray-500">Ibu Rumah Tangga</p>
+              </div>
+            </div>
+            <div class="flex text-yellow-400 mb-3">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <p class="text-gray-600">
+              "Untuk pertama kalinya beli emas online, awalnya ragu. Tapi
+              setelah dapat konsultasi dan emasnya sampai, ternyata puas banget.
+              Sekarang jadi langganan untuk tabungan anak."
+            </p>
+          </div>
+
+          <!-- Testimoni 3 -->
+          <div
+            class="p-6 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-lg hover-gold transition-all duration-300"
+          >
+            <div class="flex items-center mb-4">
+              <div
+                class="w-12 h-12 gradient-gold rounded-full flex items-center justify-center text-white font-bold mr-4"
+              >
+                DW
+              </div>
+              <div>
+                <h4 class="font-bold">Dewi Wijaya</h4>
+                <p class="text-sm text-gray-500">Pengusaha</p>
+              </div>
+            </div>
+            <div class="flex text-yellow-400 mb-3">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="text-gray-600">
+              "Sebagai pengusaha, saya butuh tempat investasi yang aman. Emas
+              dari sini selalu update harganya dan layanan konsultasinya sangat
+              membantu untuk strategi investasi."
+            </p>
+          </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="text-center p-4">
+            <div class="text-3xl font-bold text-yellow-600 mb-2">4.9/5</div>
+            <div class="text-sm text-gray-600">Rating Google</div>
+          </div>
+          <div class="text-center p-4">
+            <div class="text-3xl font-bold text-yellow-600 mb-2">500+</div>
+            <div class="text-sm text-gray-600">Pelanggan Aktif</div>
+          </div>
+          <div class="text-center p-4">
+            <div class="text-3xl font-bold text-yellow-600 mb-2">99%</div>
+            <div class="text-sm text-gray-600">Kepuasan Pelanggan</div>
+          </div>
+          <div class="text-center p-4">
+            <div class="text-3xl font-bold text-yellow-600 mb-2">5K+</div>
+            <div class="text-sm text-gray-600">Emas Terjual</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section
+      class="py-16 bg-gradient-to-b from-yellow-50 to-white anim"
+      data-anim="fade-up"
+    >
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Pertanyaan Umum</h2>
+          <div class="mx-auto w-24 h-1 gradient-gold rounded-full"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <button
+              class="faq-question w-full text-left p-6 font-bold text-lg flex justify-between items-center hover:bg-yellow-50 transition"
+            >
+              <span>Apakah emas yang dijual benar-benar asli?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer p-6 border-t border-gray-100 hidden">
+              <p class="text-gray-600">
+                Ya, semua emas yang kami jual 100% asli dan dilengkapi dengan
+                sertifikat keaslian dari lembaga resmi seperti Sucofindo atau
+                surveyor independen terpercaya.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <button
+              class="faq-question w-full text-left p-6 font-bold text-lg flex justify-between items-center hover:bg-yellow-50 transition"
+            >
+              <span>Berapa lama proses pengiriman?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer p-6 border-t border-gray-100 hidden">
+              <p class="text-gray-600">
+                Pengiriman dilakukan dalam waktu 1-3 hari kerja setelah
+                pembayaran dikonfirmasi. Untuk pengiriman dengan sistem keamanan
+                khusus, maksimal 5 hari kerja.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <button
+              class="faq-question w-full text-left p-6 font-bold text-lg flex justify-between items-center hover:bg-yellow-50 transition"
+            >
+              <span>Apakah ada garansi untuk emas yang dibeli?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer p-6 border-t border-gray-100 hidden">
+              <p class="text-gray-600">
+                Kami memberikan garansi 100% keaslian. Jika terbukti tidak asli,
+                kami akan mengganti 2x lipat dari harga pembelian. Garansi
+                pengembalian berlaku 7 hari setelah produk diterima.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <button
+              class="faq-question w-full text-left p-6 font-bold text-lg flex justify-between items-center hover:bg-yellow-50 transition"
+            >
+              <span>Bagaimana cara melakukan pembayaran?</span>
+              <i class="fas fa-chevron-down transition-transform"></i>
+            </button>
+            <div class="faq-answer p-6 border-t border-gray-100 hidden">
+              <p class="text-gray-600">
+                Pembayaran dapat dilakukan via transfer bank (BCA, Mandiri,
+                BRI), e-wallet (OVO, Gopay, Dana), atau QRIS. Setelah
+                pembayaran, konfirmasi melalui WhatsApp untuk proses cepat.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Form Pembelian - PERBAIKAN UTAMA DISINI -->
+    <div id="purchaseModal" class="modal-overlay">
+      <div class="modal-content">
+        <!-- Header dengan background emas -->
+        <div
+          class="modal-header bg-gradient-to-r from-yellow-500 via-yellow-400 to-yellow-300 p-4"
+        >
+          <div class="flex items-center justify-between">
+            <!-- Logo dan Judul -->
+            <div class="flex items-center gap-3">
+              <img src="saweria2.png" alt="Saweria" class="w-8 h-8" />
+              <h2 class="text-xl font-bold text-white">Emas Ku Asset Ku</h2>
+            </div>
+
+            <!-- Tombol Close -->
+            <button
+              type="button"
+              id="closeModalBtn"
+              class="text-white hover:text-gray-200 transition"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Form Data Diri -->
+        <div id="step1" class="payment-step active">
+          <div class="p-6">
+            <div class="mb-6">
+              <h3 class="text-2xl font-bold text-gray-800">
+                Data Diri Pembeli
+              </h3>
+              <p class="text-gray-600 mt-1">
+                Silakan lengkapi data diri Anda untuk melanjutkan pembelian
+              </p>
+            </div>
+
+            <div
+              id="productInfoModal"
+              class="mb-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200"
+            >
+              <h4 class="font-semibold text-lg text-yellow-800 mb-2">
+                Produk yang dipilih:
+              </h4>
+              <p id="selectedProduct" class="text-gray-700"></p>
+              <p
+                id="selectedPrice"
+                class="text-xl font-bold text-yellow-600 mt-2"
+              ></p>
+            </div>
+
+            <form id="purchaseForm" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Nama Lengkap *</label
+                >
+                <input
+                  type="text"
+                  id="namaLengkap"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+                  placeholder="Masukkan nama lengkap"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >No. KTP *</label
+                >
+                <input
+                  type="text"
+                  id="noKTP"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+                  placeholder="16 digit nomor KTP"
+                  maxlength="16"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Email Aktif *</label
+                >
+                <input
+                  type="email"
+                  id="emailAktif"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+                  placeholder="contoh@email.com"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >No. WhatsApp / HP *</label
+                >
+                <input
+                  type="tel"
+                  id="noHP"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+                  placeholder="081234567890"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Alamat Lengkap *</label
+                >
+                <textarea
+                  id="alamat"
+                  rows="3"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition"
+                  placeholder="Jl. Nama Jalan No. X, Kota, Provinsi, Kode Pos"
+                ></textarea>
+              </div>
+
+              <div class="flex items-start space-x-2 pt-2">
+                <input type="checkbox" id="agreeTerms" required class="mt-1" />
+                <label for="agreeTerms" class="text-sm text-gray-600">
+                  Saya telah membaca dan menyetujui
+                  <a href="#" class="text-yellow-600 hover:underline"
+                    >Syarat & Ketentuan</a
+                  >
+                  pembelian di Emas Ku Asset Ku. Saya memastikan data yang
+                  dimasukkan benar.
+                </label>
+              </div>
+
+              <div class="pt-4 border-t border-gray-200">
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="button"
+                    id="cancelBtn"
+                    class="flex items-center justify-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition"
+                  >
+                    <i class="fas fa-times"></i>
+                    Batalkan
+                  </button>
+                  <button
+                    type="button"
+                    id="nextToPaymentBtn"
+                    class="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white rounded-lg font-medium hover:from-yellow-600 hover:to-yellow-700 transition"
+                  >
+                    Lanjut ke Pembayaran
+                    <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+
+                <!-- Teks Transparan di Bawah Tombol -->
+                <div class="mt-6 text-center">
+                  <p class="text-xs text-gray-400 opacity-70">
+                    Transaksi Anda dilindungi enkripsi SSL & 2FA Saweria
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Step 2: Pilih Metode Pembayaran -->
+        <div id="step2" class="payment-step">
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  id="backToStep1Btn"
+                  class="text-gray-500 hover:text-gray-700"
+                >
+                  <i class="fas fa-arrow-left"></i>
+                </button>
+                <h3 class="text-2xl font-bold text-gray-800">
+                  Pilih Metode Pembayaran
+                </h3>
+              </div>
+              <button
+                type="button"
+                id="closeModalBtn2"
+                class="text-gray-500 hover:text-gray-700"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div
+              class="mb-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200"
+            >
+              <h4 class="font-semibold text-lg text-yellow-800 mb-2">
+                Total yang harus dibayar:
+              </h4>
+              <p id="paymentTotal" class="text-2xl font-bold text-yellow-600">
+                Rp 25.000
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Saweria -->
+              <div class="payment-method-card" data-method="saweria">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center"
+                    >
+                      <img src="saweria2.png" alt="Saweria" class="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">Buka Halaman Saweria</h4>
+                      <p class="text-sm text-gray-500">Bayar dengan Saweria</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <!-- QRIS -->
+              <div class="payment-method-card" data-method="qris">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-qrcode text-green-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">QRIS (All Payment)</h4>
+                      <p class="text-sm text-gray-500">
+                        Scan QRIS untuk semua metode
+                      </p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <!-- GoPay -->
+              <div class="payment-method-card" data-method="gopay">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fab fa-google-pay text-blue-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">GoPay</h4>
+                      <p class="text-sm text-gray-500">Bayar dengan GoPay</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <!-- OVO -->
+              <div class="payment-method-card" data-method="ovo">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-mobile-alt text-purple-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">OVO</h4>
+                      <p class="text-sm text-gray-500">Bayar dengan OVO</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <!-- Dana -->
+              <div class="payment-method-card" data-method="dana">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-wallet text-blue-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">Dana</h4>
+                      <p class="text-sm text-gray-500">Bayar dengan Dana</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <!-- LinkAja -->
+              <div class="payment-method-card" data-method="linkaja">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-link text-green-600"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold">LinkAja</h4>
+                      <p class="text-sm text-gray-500">Bayar dengan LinkAja</p>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <div class="text-center text-sm text-gray-500 mt-4">
+                <p>Atau simulasi bayar di sini untuk testing</p>
+              </div>
+            </div>
+
+            <div class="pt-6 border-t border-gray-200">
+              <button
+                type="button"
+                id="simulatePaymentBtn"
+                class="w-full flex items-center justify-center gap-2 px-6 py-3 gradient-gold text-white rounded-lg font-medium hover:opacity-90 transition"
+              >
+                <i class="fas fa-credit-card"></i>
+                Simulasi Pembayaran
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Pembayaran Berhasil -->
+        <div id="step3" class="payment-step">
+          <div class="p-6">
+            <div class="text-center">
+              <div
+                class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i class="fas fa-check text-green-600 text-3xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                Pembayaran Berhasil!
+              </h3>
+              <div
+                class="mb-6 p-4 bg-green-50 rounded-lg border border-green-200"
+              >
+                <p
+                  class="font-semibold text-green-800 mb-2"
+                  id="successMethod"
+                ></p>
+                <p class="text-gray-700">
+                  Pembayaran Anda telah berhasil diproses.
+                </p>
+                <p class="text-xl font-bold text-green-600 mt-2">Rp 25.000</p>
+              </div>
+              <div
+                class="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200 text-left"
+              >
+                <h4 class="font-semibold text-blue-800 mb-2">Data Pembeli:</h4>
+                <p id="buyerName" class="text-gray-700"></p>
+                <p id="buyerEmail" class="text-gray-700"></p>
+                <p id="buyerPhone" class="text-gray-700"></p>
+                <p id="buyerAddress" class="text-gray-700"></p>
+              </div>
+              <p class="text-gray-600 mb-6">
+                Kami akan mengirimkan konfirmasi ke email dan WhatsApp Anda.
+                Terima kasih telah berbelanja di Emas Ku Asset Ku!
+              </p>
+              <div class="space-y-3">
+                <button
+                  type="button"
+                  id="buyAgainBtn"
+                  class="w-full flex items-center justify-center gap-2 px-6 py-3 gradient-gold text-white rounded-lg font-medium hover:opacity-90 transition"
+                >
+                  <i class="fas fa-shopping-cart"></i>
+                  Beli Emas Lainnya
+                </button>
+                <button
+                  type="button"
+                  id="backToHomeBtn"
+                  class="w-full flex items-center justify-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition"
+                >
+                  <i class="fas fa-home"></i>
+                  Kembali ke Beranda
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlert" class="alert-overlay">
+      <div class="alert-content">
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <div class="flex items-center gap-3">
+              <div
+                id="alertIcon"
+                class="w-10 h-10 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-info-circle text-xl"></i>
+              </div>
+              <h3 id="alertTitle" class="text-xl font-bold text-gray-800"></h3>
+            </div>
+            <button
+              type="button"
+              id="closeAlertBtn"
+              class="text-gray-500 hover:text-gray-700"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div id="alertMessage" class="mb-6 text-gray-700"></div>
+
+          <div id="alertButtons" class="flex justify-end gap-3">
+            <button
+              type="button"
+              id="alertCancelBtn"
+              class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              id="alertConfirmBtn"
+              class="px-4 py-2 bg-yellow-500 text-white rounded-lg font-medium hover:bg-yellow-600 transition"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      <div id="loadingText" class="text-xl font-semibold mt-4">
+        Memproses pembayaran...
+      </div>
+    </div>
+
+    <!-- Layanan Section -->
+    <section id="layanan" class="py-16 bg-white anim" data-anim="fade-left">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Layanan Kami</h2>
+        <div
+          class="mx-auto mt-3 w-20 h-1 rounded-full bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 shadow-md"
+        ></div>
+        <br />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pengiriman Cepat -->
+          <div
+            class="p-6 bg-white rounded shadow text-center hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-20 h-20 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-shipping-fast text-white text-2xl"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-2">Pengiriman Cepat</h4>
+            <p class="text-gray-600">
+              Pesanan Anda kami proses dan kirim dalam max 3 hari dengan sistem
+              keamanan khusus.
+            </p>
+          </div>
+
+          <!-- Konsultasi Produk -->
+          <div
+            class="p-6 bg-white rounded shadow text-center hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-20 h-20 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-user-tie text-white text-2xl"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-2">Konsultasi Emas</h4>
+            <p class="text-gray-600">
+              Dapatkan rekomendasi emas sesuai keinginan Anda dari tim ahli
+              investasi.
+            </p>
+          </div>
+
+          <!-- Garansi Pengembalian -->
+          <div
+            class="p-6 bg-white rounded shadow text-center hover-gold transition-all duration-300"
+          >
+            <div
+              class="w-20 h-20 gradient-gold rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="fas fa-handshake text-white text-2xl"></i>
+            </div>
+            <h4 class="text-xl font-semibold mb-2">Garansi Pengembalian</h4>
+            <p class="text-gray-600">
+              Jika emas tidak sesuai, Anda bisa mengembalikannya dalam 7 hari
+              dengan garansi 100%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section
+      id="kontak"
+      class="py-16 bg-gradient-to-b from-white to-yellow-50 anim"
+      data-anim="fade-right"
+    >
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-2 text-center">Hubungi Kami</h2>
+        <div
+          class="mx-auto mt-3 w-20 h-1 rounded-full bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 shadow-md"
+        ></div>
+
+        <!-- dua kolom: kiri = gambar/logo, kanan = form -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <!-- LEFT: gambar / logo -->
+          <div class="flex justify-center md:justify-start">
+            <!-- ganti src dengan file logo/gambar yang Anda punya -->
+            <img
+              src="tokoemas.png"
+              alt="Logo / Hubungi Kami"
+              class="w-64 h-64 object-contain rounded-lg shadow-md anim-child"
+              onerror="this.src='https://via.placeholder.com/320x320.png?text=Logo'"
+            />
+          </div>
+
+          <!-- RIGHT: form -->
+          <div>
+            <form
+              action="https://docs.google.com/forms/d/e/1FAIpQLSfDUMMYID/formResponse"
+              method="POST"
+              target="_blank"
+              class="space-y-4 text-left anim-child"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  name="entry.123456789"
+                  placeholder="Nama Anda"
+                  required
+                  class="w-full border px-4 py-2 rounded"
+                />
+                <input
+                  type="email"
+                  name="entry.987654321"
+                  placeholder="Email Anda"
+                  required
+                  class="w-full border px-4 py-2 rounded"
+                />
+              </div>
+
+              <textarea
+                name="entry.1122334455"
+                placeholder="Pesan Anda"
+                rows="5"
+                required
+                class="w-full border px-4 py-2 rounded"
+              ></textarea>
+
+              <div class="flex items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800"
+                  style="background: linear-gradient(90deg, #d4af37, #b8860b)"
+                >
+                  Kirim
+                </button>
+
+                <!-- optional quick contact (WhatsApp) -->
+                <a
+                  href="https://wa.me/6285263198131"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded border border-gray-200 hover:shadow"
+                >
+                  <svg
+                    class="w-5 h-5 text-green-500"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M20.5 3.5A11.9 11.9 0 0012 0C5.373 0 0 5.373 0 12a11.9 11.9 0 002.1 6.5L0 24l5.6-2.1A11.9 11.9 0 0012 24c6.627 0 12-5.373 12-12 0-3.2-1.2-6.2-3.5-8.4zM12 21.6c-2 0-3.9-.5-5.6-1.4l-.4-.2-3.3 1.2 1.1-3.2-.2-.4A9.6 9.6 0 012.4 12 9.6 9.6 0 0112 2.4c5.3 0 9.6 4.3 9.6 9.6S17.3 21.6 12 21.6z"
+                    />
+                  </svg>
+                  Chat WhatsApp
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pembayaran Section -->
+    <section id="pembayaran" class="py-16 bg-white anim" data-anim="fade-up">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-6">Pembayaran</h2>
+        <div
+          class="mx-auto mt-3 w-20 h-1 rounded-full bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 shadow-md"
+        ></div>
+        <br />
+        <p class="mb-4">Silakan transfer ke rekening berikut:</p>
+        <div class="bg-white p-6 rounded shadow inline-block text-left mx-auto">
+          <p class="mb-2"><strong>Bank:</strong> BCA</p>
+          <p class="mb-2"><strong>Nama:</strong> PT Emas Ku | Aseet Ku</p>
+          <p class="mb-4"><strong>No. Rekening:</strong> 085263198131</p>
+          <img
+            src="https://via.placeholder.com/200x200.png?text=QR+Code"
+            alt="QR Code Pembayaran"
+            class="mx-auto w-48"
+          />
+          <p class="mt-2 text-sm text-gray-600">
+            Scan QRIS untuk membayar langsung melalui e-banking
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 gradient-gold anim" data-anim="zoom-in">
+      <div class="max-w-4xl mx-auto px-4 text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">
+          Siap Mulai Investasi Emas?
+        </h2>
+        <p class="text-xl mb-8 opacity-90">
+          Mulai dari 0.1 gram hingga 500 gram. Pilih emas sesuai budget dan
+          tujuan investasi Anda.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#produk"
+            class="px-8 py-3 bg-white text-yellow-600 font-bold rounded-lg hover:bg-yellow-50 transition"
+          >
+            <i class="fas fa-shopping-cart mr-2"></i>Beli Emas Sekarang
+          </a>
+          <a
+            href="https://wa.me/6285263198131"
+            target="_blank"
+            class="px-8 py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition"
+          >
+            <i class="fab fa-whatsapp mr-2"></i>Konsultasi via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-white anim" data-anim="slide-down">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+              <span class="gradient-gold-text">Emas Ku | Asset Ku</span>
+            </h3>
+            <p class="text-gray-400">
+              Toko emas terpercaya dengan sertifikasi resmi. Investasi aman
+              untuk masa depan Anda.
+            </p>
+            <div class="flex gap-4 mt-4">
+              <a href="#" class="text-gray-400 hover:text-yellow-400"
+                ><i class="fab fa-facebook text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-yellow-400"
+                ><i class="fab fa-instagram text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-yellow-400"
+                ><i class="fab fa-twitter text-xl"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-yellow-400"
+                ><i class="fab fa-youtube text-xl"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4">Tautan Cepat</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#produk" class="hover:text-yellow-400">Produk Emas</a>
+              </li>
+              <li>
+                <a href="#keunggulan" class="hover:text-yellow-400"
+                  >Keunggulan</a
+                >
+              </li>
+              <li>
+                <a href="#testimoni" class="hover:text-yellow-400">Testimoni</a>
+              </li>
+              <li>
+                <a href="#pembayaran" class="hover:text-yellow-400"
+                  >Cara Bayar</a
+                >
+              </li>
+              <li>
+                <a href="#kontak" class="hover:text-yellow-400">Kontak</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4">Layanan</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li>
+                <a href="#" class="hover:text-yellow-400">Konsultasi Emas</a>
+              </li>
+              <li><a href="#" class="hover:text-yellow-400">Jual Emas</a></li>
+              <li><a href="#" class="hover:text-yellow-400">Gadai Emas</a></li>
+              <li>
+                <a href="#" class="hover:text-yellow-400">Cek Keaslian</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-yellow-400">Tracking Order</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4">Kontak</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-center">
+                <i class="fas fa-map-marker-alt mr-2 text-yellow-400"></i> Jl.
+                Pasar Raya No. 9A, Padang
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone mr-2 text-yellow-400"></i> (021)
+                1234-5678
+              </li>
+              <li class="flex items-center">
+                <i class="fab fa-whatsapp mr-2 text-yellow-400"></i>
+                0852-6319-8131
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope mr-2 text-yellow-400"></i>
+                info@emaskuassetku.com
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400"
+        >
+          <p>
+            &copy; 2025 Emas Ku Asset Ku. All rights reserved. | Designed with
+            <i class="fas fa-heart text-red-400"></i> for golden future
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button
+      id="backToTop"
+      class="fixed bottom-8 right-8 bg-yellow-500 text-white p-3 rounded-full shadow-lg hover:bg-yellow-600 transition hidden"
+    >
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+      // Data produk
+      const products = [
+        {
+          id: 1,
+          type: "Antam",
+          gram: "1",
+          title: "Antam 1g",
+          desc: "Logam Mulia Antam 1 gram",
+          price: "Rp 1.050.000",
+          img: "antam.png",
+        },
+        {
+          id: 2,
+          type: "UBS",
+          gram: "1",
+          title: "UBS 1g",
+          desc: "UBS Fine Gold 1 gram",
+          price: "Rp 1.040.000",
+          img: "ubs.png",
+        },
+        {
+          id: 3,
+          type: "Logam Mulia",
+          gram: "1",
+          title: "Logam Mulia 1g",
+          desc: "Logam Mulia 1 gram",
+          price: "Rp 1.045.000",
+          img: "logammulia.png",
+        },
+        {
+          id: 4,
+          type: "Perhiasan 24K",
+          gram: "5",
+          title: "Gelang 24K 5g",
+          desc: "Gelang emas 24K",
+          price: "Rp 5.200.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 5,
+          type: "Perhiasan 22K",
+          gram: "3",
+          title: "Cincin 22K 3g",
+          desc: "Cincin emas 22K",
+          price: "Rp 3.150.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 6,
+          type: "Perhiasan 18K",
+          gram: "2",
+          title: "Anting 18K 2g",
+          desc: "Anting emas 18K",
+          price: "Rp 2.100.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 7,
+          type: "Lotus Archi",
+          gram: "10",
+          title: "Lotus 10g",
+          desc: "Lotus Archi 10 gram",
+          price: "Rp 10.200.000",
+          img: "emasarab.png",
+        },
+        {
+          id: 8,
+          type: "Emas Murni Lokal",
+          gram: "100",
+          title: "Emas Murni 100g",
+          desc: "Emas murni lokal 100 gram",
+          price: "Rp 102.000.000",
+          img: "lotusarchi.png",
+        },
+        {
+          id: 9,
+          type: "Perhiasan 24K",
+          gram: "1",
+          title: "Liontin 24K 1g",
+          desc: "Liontin emas 24K",
+          price: "Rp 1.050.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 10,
+          type: "Antam",
+          gram: "5",
+          title: "Antam 5g",
+          desc: "Logam Mulia Antam 5 gram",
+          price: "Rp 5.250.000",
+          img: "antam.png",
+        },
+        {
+          id: 11,
+          type: "Antam",
+          gram: "10",
+          title: "Antam 10g",
+          desc: "Logam Mulia Antam 10 gram",
+          price: "Rp 10.500.000",
+          img: "antam.png",
+        },
+        {
+          id: 12,
+          type: "UBS",
+          gram: "5",
+          title: "UBS 5g",
+          desc: "UBS Fine Gold 5 gram",
+          price: "Rp 5.200.000",
+          img: "ubs.png",
+        },
+        {
+          id: 13,
+          type: "UBS",
+          gram: "10",
+          title: "UBS 10g",
+          desc: "UBS Fine Gold 10 gram",
+          price: "Rp 10.400.000",
+          img: "ubs.png",
+        },
+        {
+          id: 14,
+          type: "Logam Mulia",
+          gram: "5",
+          title: "Logam Mulia 5g",
+          desc: "Logam Mulia 5 gram",
+          price: "Rp 5.225.000",
+          img: "logammulia.png",
+        },
+        {
+          id: 15,
+          type: "Perhiasan 22K",
+          gram: "5",
+          title: "Gelang 22K 5g",
+          desc: "Gelang emas 22K",
+          price: "Rp 5.250.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 16,
+          type: "Perhiasan 18K",
+          gram: "5",
+          title: "Gelang 18K 5g",
+          desc: "Gelang emas 18K",
+          price: "Rp 5.150.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 17,
+          type: "Lotus Archi",
+          gram: "25",
+          title: "Lotus 25g",
+          desc: "Lotus Archi 25 gram",
+          price: "Rp 25.500.000",
+          img: "emasarab.png",
+        },
+        {
+          id: 18,
+          type: "King Halim",
+          gram: "1",
+          title: "King Halim 1g",
+          desc: "King Halim 1 gram",
+          price: "Rp 1.030.000",
+          img: "emasarab.png",
+        },
+        {
+          id: 19,
+          type: "King Halim",
+          gram: "5",
+          title: "King Halim 5g",
+          desc: "King Halim 5 gram",
+          price: "Rp 5.150.000",
+          img: "emasarab.png",
+        },
+        {
+          id: 20,
+          type: "Emas Batangan",
+          gram: "50",
+          title: "Emas Batangan 50g",
+          desc: "Emas batangan 50 gram",
+          price: "Rp 51.000.000",
+          img: "lotusarchi.png",
+        },
+        {
+          id: 21,
+          type: "Emas Batangan",
+          gram: "100",
+          title: "Emas Batangan 100g",
+          desc: "Emas batangan 100 gram",
+          price: "Rp 102.000.000",
+          img: "lotusarchi.png",
+        },
+        {
+          id: 22,
+          type: "Antam",
+          gram: "0.5",
+          title: "Antam 0.5g",
+          desc: "Logam Mulia Antam 0.5 gram",
+          price: "Rp 525.000",
+          img: "antam.png",
+        },
+        {
+          id: 23,
+          type: "Antam",
+          gram: "0.25",
+          title: "Antam 0.25g",
+          desc: "Logam Mulia Antam 0.25 gram",
+          price: "Rp 262.500",
+          img: "antam.png",
+        },
+        {
+          id: 24,
+          type: "UBS",
+          gram: "0.5",
+          title: "UBS 0.5g",
+          desc: "UBS Fine Gold 0.5 gram",
+          price: "Rp 520.000",
+          img: "ubs.png",
+        },
+        {
+          id: 25,
+          type: "Emas Murni Lokal",
+          gram: "250",
+          title: "Emas Murni 250g",
+          desc: "Emas murni lokal 250 gram",
+          price: "Rp 255.000.000",
+          img: "lotusarchi.png",
+        },
+        {
+          id: 26,
+          type: "Emas Murni Lokal",
+          gram: "500",
+          title: "Emas Murni 500g",
+          desc: "Emas murni lokal 500 gram",
+          price: "Rp 510.000.000",
+          img: "lotusarchi.png",
+        },
+        {
+          id: 27,
+          type: "Perhiasan 24K",
+          gram: "10",
+          title: "Kalung 24K 10g",
+          desc: "Kalung emas 24K",
+          price: "Rp 10.500.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 28,
+          type: "Perhiasan 22K",
+          gram: "10",
+          title: "Kalung 22K 10g",
+          desc: "Kalung emas 22K",
+          price: "Rp 10.500.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 29,
+          type: "Perhiasan 18K",
+          gram: "10",
+          title: "Kalung 18K 10g",
+          desc: "Kalung emas 18K",
+          price: "Rp 10.500.000",
+          img: "emasperhiasan.png",
+        },
+        {
+          id: 30,
+          type: "Lotus Archi",
+          gram: "50",
+          title: "Lotus 50g",
+          desc: "Lotus Archi 50 gram",
+          price: "Rp 51.000.000",
+          img: "emasarab.png",
+        },
+      ];
+
+      // State management
+      let currentPage = 1;
+      const itemsPerPage = 9;
+      let filteredProducts = [...products];
+      let selectedPaymentMethod = null;
+      let currentProductData = null;
+
+      // Alert system
+      let alertResolve = null;
+
+      // Fungsi untuk menampilkan alert custom
+      function showAlert(title, message, type = "info", showCancel = false) {
+        return new Promise((resolve) => {
+          const alertOverlay = document.getElementById("customAlert");
+          const alertTitle = document.getElementById("alertTitle");
+          const alertMessage = document.getElementById("alertMessage");
+          const alertIcon = document.getElementById("alertIcon");
+          const alertButtons = document.getElementById("alertButtons");
+          const alertConfirmBtn = document.getElementById("alertConfirmBtn");
+          const alertCancelBtn = document.getElementById("alertCancelBtn");
+          const closeAlertBtn = document.getElementById("closeAlertBtn");
+
+          // Set title dan message
+          alertTitle.textContent = title;
+          alertMessage.innerHTML = message;
+
+          // Set icon dan warna berdasarkan type
+          let iconClass = "fas fa-info-circle";
+          let bgColor = "bg-blue-100";
+          let iconColor = "text-blue-600";
+          let confirmBtnColor = "bg-yellow-500 hover:bg-yellow-600";
+
+          if (type === "success") {
+            iconClass = "fas fa-check-circle";
+            bgColor = "bg-green-100";
+            iconColor = "text-green-600";
+            confirmBtnColor = "bg-green-500 hover:bg-green-600";
+          } else if (type === "warning") {
+            iconClass = "fas fa-exclamation-triangle";
+            bgColor = "bg-yellow-100";
+            iconColor = "text-yellow-600";
+          } else if (type === "error") {
+            iconClass = "fas fa-times-circle";
+            bgColor = "bg-red-100";
+            iconColor = "text-red-600";
+            confirmBtnColor = "bg-red-500 hover:bg-red-600";
+          } else if (type === "question") {
+            iconClass = "fas fa-question-circle";
+            bgColor = "bg-purple-100";
+            iconColor = "text-purple-600";
+            confirmBtnColor = "bg-purple-500 hover:bg-purple-600";
+          }
+
+          // Update icon
+          alertIcon.className = `w-10 h-10 rounded-full flex items-center justify-center ${bgColor}`;
+          alertIcon.innerHTML = `<i class="${iconClass} ${iconColor} text-xl"></i>`;
+
+          // Update tombol konfirmasi
+          alertConfirmBtn.className = `px-4 py-2 ${confirmBtnColor} text-white rounded-lg font-medium transition`;
+
+          // Tampilkan/sembunyikan tombol batal
+          if (showCancel) {
+            alertCancelBtn.style.display = "block";
+          } else {
+            alertCancelBtn.style.display = "none";
+          }
+
+          // Tampilkan alert
+          alertOverlay.classList.add("active");
+          document.body.style.overflow = "hidden";
+
+          // Simpan resolve function
+          alertResolve = (result) => {
+            alertOverlay.classList.remove("active");
+            document.body.style.overflow = "auto";
+            resolve(result);
+          };
+
+          // Event listeners untuk tombol
+          const handleConfirm = () => alertResolve(true);
+          const handleCancel = () => alertResolve(false);
+          const handleClose = () => alertResolve(false);
+
+          // Hapus event listeners sebelumnya
+          alertConfirmBtn.replaceWith(alertConfirmBtn.cloneNode(true));
+          alertCancelBtn.replaceWith(alertCancelBtn.cloneNode(true));
+          closeAlertBtn.replaceWith(closeAlertBtn.cloneNode(true));
+
+          // Dapatkan elemen baru
+          const newConfirmBtn = document.getElementById("alertConfirmBtn");
+          const newCancelBtn = document.getElementById("alertCancelBtn");
+          const newCloseBtn = document.getElementById("closeAlertBtn");
+
+          // Tambah event listeners baru
+          newConfirmBtn.addEventListener("click", handleConfirm);
+          newCancelBtn.addEventListener("click", handleCancel);
+          newCloseBtn.addEventListener("click", handleClose);
+
+          // Tutup alert ketika klik di luar
+          alertOverlay.addEventListener("click", function (e) {
+            if (e.target === this) {
+              handleClose();
+            }
+          });
+        });
+      }
+
+      // Fungsi untuk menampilkan notifikasi sederhana
+      function showNotification(
+        title,
+        message,
+        type = "info",
+        duration = 3000
+      ) {
+        showAlert(title, message, type, false).then(() => {
+          // Auto close setelah beberapa detik
+          if (duration > 0) {
+            setTimeout(() => {
+              if (alertResolve) alertResolve(false);
+            }, duration);
+          }
+        });
+      }
+
+      // Initialize when DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize product grid
+        initProductGrid();
+
+        // Initialize filters
+        initFilters();
+
+        // Initialize modal
+        initModal();
+
+        // Initialize other components
+        initFAQ();
+        initBackToTop();
+        initMobileMenu();
+        initAnimations();
+
+        // Initialize gold prices
+        updateGoldPrices();
+        setInterval(updateGoldPrices, 30000);
+      });
+
+      // Product Grid Functions
+      function initProductGrid() {
+        renderProducts();
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("productsGrid");
+        const showingCount = document.getElementById("showingCount");
+        const totalCount = document.getElementById("totalCount");
+
+        if (!grid) return;
+
+        grid.innerHTML = "";
+
+        if (filteredProducts.length === 0) {
+          grid.innerHTML =
+            '<p class="col-span-full text-center text-gray-500 py-10">Tidak ada produk yang cocok dengan filter yang dipilih.</p>';
+        } else {
+          const startIndex = (currentPage - 1) * itemsPerPage;
+          const endIndex = Math.min(
+            startIndex + itemsPerPage,
+            filteredProducts.length
+          );
+          const productsToShow = filteredProducts.slice(startIndex, endIndex);
+
+          productsToShow.forEach((product) => {
+            const productCard = createProductCard(product);
+            grid.appendChild(productCard);
+          });
+        }
+
+        if (showingCount && totalCount) {
+          showingCount.textContent = Math.min(
+            itemsPerPage,
+            filteredProducts.length
+          );
+          totalCount.textContent = filteredProducts.length;
+        }
+
+        renderPagination();
+      }
+
+      function createProductCard(product) {
+        const card = document.createElement("div");
+        card.className =
+          "bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col";
+
+        card.innerHTML = `
+        <div class="relative">
+          <img src="${product.img}" alt="${product.title}" class="w-full h-48 object-cover mb-4 rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1580637250481-b78db3e6f84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+          <span class="absolute top-2 right-2 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">${product.type}</span>
+        </div>
+        <div class="flex-grow">
+          <h3 class="text-xl font-bold mb-2 text-gray-800">${product.title}</h3>
+          <p class="mb-2 text-sm text-gray-600">${product.desc}</p>
+          <div class="mt-auto">
+            <p class="font-bold text-yellow-600 text-lg">${product.price}</p>
+            <p class="text-sm text-gray-500 mt-1">${product.gram} gram</p>
+          </div>
+        </div>
+        <button type="button" class="buy-product-btn mt-4 w-full py-2 gradient-gold text-white font-bold rounded-lg hover:opacity-90 transition"
+                data-product-id="${product.id}">
+          <i class="fas fa-shopping-cart mr-2"></i>Beli Sekarang
+        </button>
+      `;
+
+        // Add event listener to buy button
+        const buyBtn = card.querySelector(".buy-product-btn");
+        buyBtn.addEventListener("click", function () {
+          const productId = this.getAttribute("data-product-id");
+          const product = products.find((p) => p.id == productId);
+          if (product) {
+            openPurchaseModal(product);
+          }
+        });
+
+        return card;
+      }
+
+      function renderPagination() {
+        const pagination = document.getElementById("pagination");
+        if (!pagination) return;
+
+        const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+
+        if (totalPages <= 1) {
+          pagination.innerHTML = "";
+          return;
+        }
+
+        let paginationHTML = "";
+
+        // Previous button
+        if (currentPage > 1) {
+          paginationHTML += `
+          <button class="prev-page-btn px-4 py-2 rounded-lg bg-yellow-500 text-white hover:opacity-90">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        `;
+        }
+
+        // Page numbers
+        const maxVisiblePages = 5;
+        let startPage = Math.max(
+          1,
+          currentPage - Math.floor(maxVisiblePages / 2)
+        );
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+        if (endPage - startPage + 1 < maxVisiblePages) {
+          startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+
+        // First page
+        if (startPage > 1) {
+          paginationHTML += `
+          <button class="page-btn px-4 py-2 rounded-lg bg-white text-gray-700 hover:bg-gray-50 border" data-page="1">1</button>
+        `;
+          if (startPage > 2) {
+            paginationHTML += `<span class="px-2 text-gray-500">...</span>`;
+          }
+        }
+
+        // Page buttons
+        for (let i = startPage; i <= endPage; i++) {
+          paginationHTML += `
+          <button class="page-btn px-4 py-2 rounded-lg ${
+            currentPage === i
+              ? "bg-yellow-500 text-white"
+              : "bg-white text-gray-700 hover:bg-gray-50 border"
+          }" 
+                  data-page="${i}">${i}</button>
+        `;
+        }
+
+        // Last page
+        if (endPage < totalPages) {
+          if (endPage < totalPages - 1) {
+            paginationHTML += `<span class="px-2 text-gray-500">...</span>`;
+          }
+          paginationHTML += `
+          <button class="page-btn px-4 py-2 rounded-lg bg-white text-gray-700 hover:bg-gray-50 border" 
+                  data-page="${totalPages}">${totalPages}</button>
+        `;
+        }
+
+        // Next button
+        if (currentPage < totalPages) {
+          paginationHTML += `
+          <button class="next-page-btn px-4 py-2 rounded-lg bg-yellow-500 text-white hover:opacity-90">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        `;
+        }
+
+        pagination.innerHTML = paginationHTML;
+
+        // Add event listeners
+        pagination.querySelectorAll(".page-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            currentPage = parseInt(this.getAttribute("data-page"));
+            renderProducts();
+            window.scrollTo({
+              top: document.getElementById("productsGrid").offsetTop - 100,
+              behavior: "smooth",
+            });
+          });
+        });
+
+        const prevBtn = pagination.querySelector(".prev-page-btn");
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            if (currentPage > 1) {
+              currentPage--;
+              renderProducts();
+              window.scrollTo({
+                top: document.getElementById("productsGrid").offsetTop - 100,
+                behavior: "smooth",
+              });
+            }
+          });
+        }
+
+        const nextBtn = pagination.querySelector(".next-page-btn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            if (currentPage < totalPages) {
+              currentPage++;
+              renderProducts();
+              window.scrollTo({
+                top: document.getElementById("productsGrid").offsetTop - 100,
+                behavior: "smooth",
+              });
+            }
+          });
+        }
+      }
+
+      // Filter Functions
+      function initFilters() {
+        const filterType = document.getElementById("filter-type");
+        const filterGram = document.getElementById("filter-gram");
+        const resetFilter = document.getElementById("resetFilter");
+
+        if (filterType) {
+          filterType.addEventListener("change", applyFilters);
+        }
+
+        if (filterGram) {
+          filterGram.addEventListener("change", applyFilters);
+        }
+
+        if (resetFilter) {
+          resetFilter.addEventListener("click", resetFilters);
+        }
+      }
+
+      function applyFilters() {
+        const filterType = document.getElementById("filter-type");
+        const filterGram = document.getElementById("filter-gram");
+
+        const typeVal = filterType ? filterType.value : "all";
+        const gramVal = filterGram ? filterGram.value : "all";
+
+        filteredProducts = products.filter((product) => {
+          const matchesType = typeVal === "all" || product.type === typeVal;
+          const matchesGram = gramVal === "all" || product.gram === gramVal;
+          return matchesType && matchesGram;
+        });
+
+        currentPage = 1;
+        renderProducts();
+      }
+
+      function resetFilters() {
+        const filterType = document.getElementById("filter-type");
+        const filterGram = document.getElementById("filter-gram");
+
+        if (filterType) filterType.value = "all";
+        if (filterGram) filterGram.value = "all";
+
+        filteredProducts = [...products];
+        currentPage = 1;
+        renderProducts();
+      }
+
+      // Modal Functions - PERBAIKAN UTAMA DISINI
+      function initModal() {
+        // Close modal buttons
+        document
+          .querySelectorAll(
+            "#closeModalBtn, #closeModalBtn2, #cancelBtn, #buyAgainBtn, #backToHomeBtn"
+          )
+          .forEach((btn) => {
+            btn.addEventListener("click", closePurchaseModal);
+          });
+
+        // Next to payment button
+        const nextToPaymentBtn = document.getElementById("nextToPaymentBtn");
+        if (nextToPaymentBtn) {
+          nextToPaymentBtn.addEventListener("click", goToPaymentStep);
+        }
+
+        // Back to step 1 button
+        const backToStep1Btn = document.getElementById("backToStep1Btn");
+        if (backToStep1Btn) {
+          backToStep1Btn.addEventListener("click", goBackToStep1);
+        }
+
+        // Simulate payment button
+        const simulatePaymentBtn =
+          document.getElementById("simulatePaymentBtn");
+        if (simulatePaymentBtn) {
+          simulatePaymentBtn.addEventListener("click", simulatePayment);
+        }
+
+        // Payment method cards - UPDATED FOR INTERACTIVITY
+        document.querySelectorAll(".payment-method-card").forEach((card) => {
+          card.addEventListener("click", function () {
+            const method = this.getAttribute("data-method");
+            selectPaymentMethod(method);
+
+            // Show notification untuk konfirmasi pilihan
+            if (method !== "saweria") {
+              showNotification(
+                "Metode Dipilih",
+                `Anda memilih pembayaran via ${getPaymentMethodName(method)}`,
+                "info"
+              );
+            }
+          });
+
+          // Efek hover khusus untuk Saweria
+          if (card.getAttribute("data-method") === "saweria") {
+            card.addEventListener("mouseenter", function () {
+              if (!this.classList.contains("selected")) {
+                this.style.transform = "scale(1.05)";
+              }
+            });
+
+            card.addEventListener("mouseleave", function () {
+              if (!this.classList.contains("selected")) {
+                this.style.transform = "scale(1)";
+              }
+            });
+          }
+        });
+
+        // Close modal when clicking outside
+        const modalOverlay = document.getElementById("purchaseModal");
+        if (modalOverlay) {
+          modalOverlay.addEventListener("click", function (e) {
+            if (e.target === this) {
+              closePurchaseModal();
+            }
+          });
+        }
+      }
+
+      function openPurchaseModal(product) {
+        currentProductData = product;
+
+        // Update product info in modal
+        const selectedProduct = document.getElementById("selectedProduct");
+        const selectedPrice = document.getElementById("selectedPrice");
+        const paymentTotal = document.getElementById("paymentTotal");
+
+        if (selectedProduct)
+          selectedProduct.textContent = `${product.title} - ${product.desc}`;
+        if (selectedPrice) selectedPrice.textContent = product.price;
+        if (paymentTotal) paymentTotal.textContent = product.price;
+
+        // Reset to step 1
+        showStep(1);
+
+        // Reset form
+        const purchaseForm = document.getElementById("purchaseForm");
+        if (purchaseForm) purchaseForm.reset();
+
+        // Clear payment method selection
+        selectedPaymentMethod = null;
+        document.querySelectorAll(".payment-method-card").forEach((card) => {
+          card.classList.remove("selected");
+        });
+
+        // Show modal
+        const modal = document.getElementById("purchaseModal");
+        if (modal) {
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+
+          // Focus on first input
+          setTimeout(() => {
+            const namaInput = document.getElementById("namaLengkap");
+            if (namaInput) namaInput.focus();
+          }, 100);
+        }
+      }
+
+      function closePurchaseModal() {
+        const modal = document.getElementById("purchaseModal");
+        if (modal) {
+          modal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+        currentProductData = null;
+      }
+
+      function showStep(stepNumber) {
+        // Hide all steps
+        document.querySelectorAll(".payment-step").forEach((step) => {
+          step.classList.remove("active");
+        });
+
+        // Show the requested step
+        const stepElement = document.getElementById(`step${stepNumber}`);
+        if (stepElement) {
+          stepElement.classList.add("active");
+        }
+      }
+
+      async function goToPaymentStep() {
+        // Validate form
+        const namaLengkap = document.getElementById("namaLengkap");
+        const noKTP = document.getElementById("noKTP");
+        const emailAktif = document.getElementById("emailAktif");
+        const noHP = document.getElementById("noHP");
+        const alamat = document.getElementById("alamat");
+        const agreeTerms = document.getElementById("agreeTerms");
+
+        if (
+          !namaLengkap ||
+          !noKTP ||
+          !emailAktif ||
+          !noHP ||
+          !alamat ||
+          !agreeTerms
+        ) {
+          showNotification(
+            "Form Tidak Lengkap",
+            "Harap lengkapi semua data sebelum melanjutkan",
+            "error"
+          );
+          return;
+        }
+
+        const errors = [];
+
+        if (!namaLengkap.value.trim()) errors.push("Nama lengkap harus diisi");
+        if (!noKTP.value.trim()) errors.push("Nomor KTP harus diisi");
+        if (!emailAktif.value.trim()) errors.push("Email harus diisi");
+        if (!noHP.value.trim()) errors.push("Nomor WhatsApp/HP harus diisi");
+        if (!alamat.value.trim()) errors.push("Alamat lengkap harus diisi");
+        if (!agreeTerms.checked)
+          errors.push("Harap setujui syarat & ketentuan");
+
+        // Validate KTP
+        const ktpRegex = /^\d{16}$/;
+        if (noKTP.value.trim() && !ktpRegex.test(noKTP.value.trim())) {
+          errors.push("Nomor KTP harus 16 digit angka");
+        }
+
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (
+          emailAktif.value.trim() &&
+          !emailRegex.test(emailAktif.value.trim())
+        ) {
+          errors.push("Format email tidak valid");
+        }
+
+        // Validate phone
+        const phoneRegex = /^08[0-9]{9,}$/;
+        if (noHP.value.trim() && !phoneRegex.test(noHP.value.trim())) {
+          errors.push("Format nomor WhatsApp/HP tidak valid");
+        }
+
+        if (errors.length > 0) {
+          // Tampilkan error sebagai list di alert
+          const errorList = errors.map((err) => `• ${err}`).join("<br>");
+          showNotification(
+            "Validasi Gagal",
+            `<div class="text-left text-sm">${errorList}</div>`,
+            "error"
+          );
+          return;
+        }
+
+        // Save buyer data for success step
+        window.buyerData = {
+          nama: namaLengkap.value.trim(),
+          email: emailAktif.value.trim(),
+          phone: noHP.value.trim(),
+          address: alamat.value.trim(),
+        };
+
+        // Show success notification
+        showNotification(
+          "Data Berhasil Disimpan",
+          "Data diri Anda telah berhasil disimpan. Silakan pilih metode pembayaran.",
+          "success"
+        );
+
+        // Go to step 2
+        showStep(2);
+      }
+
+      function goBackToStep1() {
+        showStep(1);
+      }
+
+      async function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+
+        // Update UI
+        document.querySelectorAll(".payment-method-card").forEach((card) => {
+          card.classList.remove("selected");
+        });
+
+        // Select the clicked card
+        const selectedCard = document.querySelector(
+          `.payment-method-card[data-method="${method}"]`
+        );
+        if (selectedCard) {
+          selectedCard.classList.add("selected");
+        }
+
+        // For Saweria, open external link setelah konfirmasi
+        if (method === "saweria") {
+          const result = await showAlert(
+            "Buka Halaman Saweria?",
+            "Anda akan diarahkan ke halaman Saweria untuk pembayaran.",
+            "question",
+            true
+          );
+
+          if (result) {
+            window.open("https://saweria.co/sandy0996", "_blank");
+          }
+        }
+      }
+
+      function getPaymentMethodName(method) {
+        const methodNames = {
+          saweria: "Saweria",
+          qris: "QRIS",
+          gopay: "GoPay",
+          ovo: "OVO",
+          dana: "Dana",
+          linkaja: "LinkAja",
+        };
+        return methodNames[method] || "Metode Pembayaran";
+      }
+
+      async function simulatePayment() {
+        if (!selectedPaymentMethod) {
+          showNotification(
+            "Pilih Metode Pembayaran",
+            "Silakan pilih metode pembayaran terlebih dahulu!",
+            "warning"
+          );
+          return;
+        }
+
+        // Show loading overlay
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        const loadingText = document.getElementById("loadingText");
+
+        // Tentukan teks loading berdasarkan metode
+        let loadingMessage = "Menyiapkan pembayaran...";
+        if (selectedPaymentMethod === "saweria") {
+          loadingMessage = "Membuka halaman Saweria...";
+        } else if (selectedPaymentMethod === "gopay") {
+          loadingMessage = "Mengarahkan ke aplikasi GoPay...";
+        } else if (selectedPaymentMethod === "qris") {
+          loadingMessage = "Membuat QRIS pembayaran...";
+        }
+
+        loadingText.textContent = loadingMessage;
+        loadingOverlay.classList.add("active");
+
+        // Simulasi proses pembayaran (2.5 detik)
+        setTimeout(() => {
+          // Sembunyikan loading
+          loadingOverlay.classList.remove("active");
+
+          // Tampilkan notifikasi sukses
+          showNotification(
+            "Pembayaran Berhasil!",
+            `<div class="text-left">
+            <p class="mb-2">Pembayaran via <strong>${getPaymentMethodName(
+              selectedPaymentMethod
+            )}</strong> berhasil diproses.</p>
+            <p class="text-sm">Mohon selesaikan pembayaran di aplikasi yang diminta.</p>
+          </div>`,
+            "success"
+          ).then(() => {
+            // Update success message
+            const successMethod = document.getElementById("successMethod");
+            if (successMethod) {
+              successMethod.textContent = `Pembayaran via ${getPaymentMethodName(
+                selectedPaymentMethod
+              )} Berhasil`;
+            }
+
+            // Display buyer data
+            if (window.buyerData) {
+              const buyerName = document.getElementById("buyerName");
+              const buyerEmail = document.getElementById("buyerEmail");
+              const buyerPhone = document.getElementById("buyerPhone");
+              const buyerAddress = document.getElementById("buyerAddress");
+
+              if (buyerName)
+                buyerName.textContent = `Nama: ${window.buyerData.nama}`;
+              if (buyerEmail)
+                buyerEmail.textContent = `Email: ${window.buyerData.email}`;
+              if (buyerPhone)
+                buyerPhone.textContent = `No. HP: ${window.buyerData.phone}`;
+              if (buyerAddress)
+                buyerAddress.textContent = `Alamat: ${window.buyerData.address}`;
+            }
+
+            // Go to success step
+            showStep(3);
+          });
+        }, 2500);
+      }
+
+      // Other Initialization Functions
+      function initFAQ() {
+        document.querySelectorAll(".faq-question").forEach((question) => {
+          question.addEventListener("click", function () {
+            const answer = this.nextElementSibling;
+            const icon = this.querySelector("i");
+
+            if (answer && icon) {
+              answer.classList.toggle("hidden");
+              icon.style.transform = answer.classList.contains("hidden")
+                ? "rotate(0deg)"
+                : "rotate(180deg)";
+            }
+          });
+        });
+      }
+
+      function initBackToTop() {
+        const backToTopBtn = document.getElementById("backToTop");
+
+        if (backToTopBtn) {
+          window.addEventListener("scroll", function () {
+            if (window.pageYOffset > 300) {
+              backToTopBtn.classList.remove("hidden");
+            } else {
+              backToTopBtn.classList.add("hidden");
+            }
+          });
+
+          backToTopBtn.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      }
+
+      function initMobileMenu() {
+        const navToggle = document.getElementById("navToggle");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const iconOpen = document.getElementById("iconOpen");
+        const iconClose = document.getElementById("iconClose");
+
+        if (navToggle && mobileMenu && iconOpen && iconClose) {
+          navToggle.addEventListener("click", function () {
+            const isOpen = !mobileMenu.classList.contains("hidden");
+
+            if (isOpen) {
+              mobileMenu.classList.add("hidden");
+              iconOpen.classList.remove("hidden");
+              iconClose.classList.add("hidden");
+            } else {
+              mobileMenu.classList.remove("hidden");
+              iconOpen.classList.add("hidden");
+              iconClose.classList.remove("hidden");
+            }
+          });
+        }
+      }
+
+      function initAnimations() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+
+                // Animate children
+                const children = entry.target.querySelectorAll(".anim-child");
+                children.forEach((child, index) => {
+                  child.style.transitionDelay = `${index * 80}ms`;
+                  child.classList.add("in-view");
+                });
+
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          }
+        );
+
+        document
+          .querySelectorAll(".anim")
+          .forEach((el) => observer.observe(el));
+      }
+
+      function updateGoldPrices() {
+        const prices = {
+          Antam: Math.floor(1050000 + Math.random() * 10000),
+          UBS: Math.floor(1040000 + Math.random() * 10000),
+          "24K": Math.floor(1055000 + Math.random() * 10000),
+        };
+
+        const hargaAntam = document.getElementById("hargaAntam");
+        const hargaUBS = document.getElementById("hargaUBS");
+        const harga24K = document.getElementById("harga24K");
+        const updateTime = document.getElementById("updateTime");
+
+        if (hargaAntam)
+          hargaAntam.textContent = `Rp ${prices.Antam.toLocaleString(
+            "id-ID"
+          )}/g`;
+        if (hargaUBS)
+          hargaUBS.textContent = `Rp ${prices.UBS.toLocaleString("id-ID")}/g`;
+        if (harga24K)
+          harga24K.textContent = `Rp ${prices["24K"].toLocaleString(
+            "id-ID"
+          )}/g`;
+
+        if (updateTime) {
+          const now = new Date();
+          const timeString = now.toLocaleTimeString("id-ID", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          updateTime.textContent = `${timeString} WIB`;
+        }
+      }
+    </script>
+  </body>
+</html>
